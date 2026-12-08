@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Moja prva HTML5 stranica</title>
+</head>
+
+<body>
+
+    <!-- Naslovi i tekst -->
+    <h1>Dobrodošli na moju stranicu</h1>
+    <h2>O meni</h2>
+
+    <p>Moje ime je Marko i učim izrađivati web stranice.</p>
+    <p>Učim koristiti <strong>HTML5 oznake</strong> i
+    <em>njihove atribute</em>.</p>
+
+    <hr>
+
+    <!-- Poveznice -->
+    <h2>Korisne internetske stranice</h2>
+
+    <p>Posjetite Google:</p>
+    <a href="https://www.google.com" target="_blank">
+        Otvori Google
+    </a>
+
+    <hr>
+
+    <!-- Slika -->
+    <h2>Moja omiljena slika</h2>
+
+    <img src="slika.jpg"
+         alt="Slika prirode"
+         width="300"
+         height="200">
+
+    <hr>
+
+    <!-- Neuređena lista -->
+    <h2>Moji hobiji</h2>
+
+    <ul>
+        <li>Sport</li>
+        <li>Glazba</li>
+        <li>Računala</li>
+        <li>Putovanja</li>
+    </ul>
+
+    <!-- Uređena lista -->
+    <h2>Kako napraviti web stranicu?</h2>
+
+    <ol>
+        <li>Otvoriti uređivač teksta</li>
+        <li>Napisati HTML kod</li>
+        <li>Spremiti datoteku kao index.html</li>
+        <li>Otvoriti stranicu u pregledniku</li>
+    </ol>
+
+    <hr>
+
+    <!-- Tablica -->
+    <h2>Raspored sati</h2>
+
+    <table border="1">
+        <tr>
+            <th>Dan</th>
+            <th>Predmet</th>
+            <th>Vrijeme</th>
+        </tr>
+
+        <tr>
+            <td>Ponedjeljak</td>
+            <td>HTML</td>
+            <td>08:00</td>
+        </tr>
+
+        <tr>
+            <td>Utorak</td>
+            <td>CSS</td>
+            <td>09:00</td>
+        </tr>
+
+        <tr>
+            <td>Srijeda</td>
+            <td>Informatika</td>
+            <td>10:00</td>
+        </tr>
+    </table>
+
+    <hr>
+
+    <!-- Obrazac -->
+    <h2>Kontakt obrazac</h2>
+
+    <form action="#" method="get">
+
+        <label for="ime">Ime i prezime:</label>
+        <input type="text" id="ime" name="ime"
+               placeholder="Upiši svoje ime">
+
+        <br><br>
+
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" name="email"
+               placeholder="Upiši e-mail">
+
+        <br><br>
+
+        <label for="datum">Datum rođenja:</label>
+        <input type="date" id="datum" name="datum">
+
+        <br><br>
+
+        <label for="poruka">Poruka:</label>
+        <textarea id="poruka" name="poruka"
+                  rows="4" cols="30"></textarea>
+
+        <br><br>
+
+        <input type="submit" value="Pošalji">
+        <input type="reset" value="Poništi">
+
+    </form>
+
+    <hr>
+
+    <!-- Podnožje stranice -->
+    <footer>
+        <p>Autor: Marko</p>
+        <p>&copy; 2026. Moja HTML5 stranica</p>
+    </footer>
+
+</body>
+</html>
