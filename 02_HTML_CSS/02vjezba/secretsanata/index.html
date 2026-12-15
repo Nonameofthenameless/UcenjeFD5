@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Santa 🎅</title>
+<link rel="stylesheet" href="style.css">
+<style>
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <div class="santa">🎅</div>
+  <h1>Secret Santa</h1>
+  <p>Najljepši dio Božića je darivanje. 🎄</p>
+</header>
+
+<section class="card">
+  <h2>🎁 Sudionici</h2>
+
+  <div class="input-row">
+    <input id="nameInput" type="text"
+      placeholder="Upiši ime sudionika..."
+      maxlength="40">
+    <button class="add-btn" onclick="addPerson()">
+      + Dodaj
+    </button>
+  </div>
+
+  <div class="participants" id="participants"></div>
+
+  <div class="counter" id="counter">
+    0 sudionika
+  </div>
+
+  <button class="draw-btn" id="drawBtn" onclick="drawNames()" disabled>
+    🎄 Izvuci Secret Santa!
+  </button>
+
+  <p class="notice">
+    Potrebno je najmanje 3 sudionika. Svaka osoba izvlači
+    jednu drugu osobu, bez izvlačenja samoga sebe.
+  </p>
+</section>
+
+<section class="card results" id="results">
+  <h2>🎉 Rezultati izvlačenja</h2>
+
+  <div id="resultList"></div>
+
+  <button class="hide-btn" onclick="toggleResults()">
+    🙈 Sakrij rezultate
+  </button>
+
+  <button class="reset-btn" onclick="resetDraw()">
+    🔄 Novo izvlačenje
+  </button>
+
+  <p class="notice">
+    Rezultate nemoj prikazivati svima odjednom ako želite
+    zadržati Secret Santa iznenađenje!
+  </p>
+</section>
+
+<footer>
+  Napravljeno s ❤️ i malo božićne čarolije.
+</footer>
+
+</div>
+
+<script>
+let people = [];
+let assignments = [];
+let resultsVisible = true;
+
+const nameInput = document.getElementById('nameInput');
+
+nameInput.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') addPerson();
+});
+
+function addPerson() {
+  const name = nameInput.value.trim();
+
+  if (!name) {
+    alert('Molimo upiši ime!');
+    return;
+  }
+
+  if (people.some(p => p.toLowerCase() === name.toLowerCase())) {
+    alert('Ova osoba je već dodana!');
+    return;
+  }
+
+  people.push(name);
+  nameInput.value = '';
+  renderPeople();
+  resetResults();
+}
+
+function removePerson(index) {
+  people.splice(index, 1);
+  renderPeople();
+  resetResults();
+}
+
+function renderPeople() {
+  const container = document.getElementById('participants');
+
+  container.innerHTML = '';
+
+  people.forEach((person, index) => {
+    const item = document.createElement('div');
+    item.className = 'person';
+
+    const name = document.createElement('span');
+    name.textContent = '🎁 ' + person;
+
+    const remove = document.createElement('button');
+    remove.className = 'remove';
+    remove.textContent = '×';
+    remove.setAttribute('aria-label', 'Ukloni ' + person);
+    remove.onclick = () => removePerson(index);
+
+    item.append(name, remove);
+    container.appendChild(item);
+  });
+
+  document.getElementById('counter').textContent =
+    people.length + (people.length === 1 ? ' sudionik' :
+    people.length >= 2 && people.length <= 4 ? ' sudionika' :
+    ' sudionika');
+
+  document.getElementById('drawBtn').disabled = people.length < 3;
+}
+
+function drawNames() {
+  if (people.length < 3) return;
+
+  // Fisher-Yates shuffle uz izbjegavanje samostalnog izvlačenja
+  let shuffled = [...people];
+
+  for (let attempt = 0; attempt < 10000; attempt++) {
+    shuffled = [...people];
+
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+
+    if (shuffled.every((person, i) => person !== people[i])) {
+      break;
+    }
+  }
+
+  if (shuffled.some((person, i) => person === people[i])) {
+    alert('Greška pri izvlačenju. Pokušaj ponovno.');
+    return;
+  }
+
+  assignments = people.map((giver, i) => ({
+    giver,
+    receiver: shuffled[i]
+  }));
+
+  renderResults();
+}
+
+function renderResults() {
+  const list = document.getElementById('resultList');
+  list.innerHTML = '';
+
+  assignments.forEach(pair => {
+    const item = document.createElement('div');
+    item.className = 'result-item';
+
+    const giver = document.createElement('strong');
+    giver.textContent = pair.giver;
+
+    const arrow = document.createElement('span');
+    arrow.className = 'arrow';
+    arrow.textContent = '→';
+
+    const receiver = document.createElement('span');
+    receiver.textContent = pair.receiver;
+
+    item.append(giver, arrow, receiver);
+    list.appendChild(item);
+  });
+
+  resultsVisible = true;
+  document.getElementById('results').style.display = 'block';
+  document.querySelector('.hide-btn').textContent = '🙈 Sakrij rezultate';
+
+  document.getElementById('results').scrollIntoView({
+    behavior: 'smooth'
+  });
+}
+
+function toggleResults() {
+  resultsVisible = !resultsVisible;
+
+  document.getElementById('resultList').style.display =
+    resultsVisible ? 'block' : 'none';
+
+  document.querySelector('.hide-btn').textContent =
+    resultsVisible ? '🙈 Sakrij rezultate' : '👀 Prikaži rezultate';
+}
+
+function resetResults() {
+  assignments = [];
+  document.getElementById('results').style.display = 'none';
+}
+
+function resetDraw() {
+  if (!confirm('Želiš li napraviti novo izvlačenje?')) return;
+  resetResults();
+  drawNames();
+}
+</script>
+
+</body>
+</html>
